@@ -11,14 +11,11 @@ pub fn open_repo(repo_path: &str) -> Repository {
 
 // Verify if a tag exists in a repository
 pub fn check_tag_exists<'a>(repo: &'a Repository) -> Option<Reference<'a>> {
-    match repo.find_reference(&format!("refs/tags/{}", TAG_NAME)) {
-        Ok(reference) => Some(reference),
-        Err(_) => None,
-    }
+    repo.find_reference(&format!("refs/tags/{}", TAG_NAME)).ok()
 }
 
 // Returns HEAD commit
-pub fn get_last_commit(repo: &Repository) -> Result<Commit, GitError> {
+pub fn get_last_commit(repo: &Repository) -> Result<Commit<'_>, GitError> {
     let head = repo.head()?;
     let commit = head.peel_to_commit()?;
 
@@ -47,7 +44,7 @@ pub fn get_file_content_from_commit(
 }
 
 // Pretty print a commit
-pub fn print_commit(commit: &Commit) -> () {
+pub fn print_commit(commit: &Commit) {
     println!("  commit {}", commit.id());
     println!(
         "  author: {} <{}>",

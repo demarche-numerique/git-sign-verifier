@@ -7,12 +7,11 @@ pub fn extract_tar_archive(archive_path: &Path, dest_dir: &Path) -> std::io::Res
 
     let output = Command::new("tar")
         .current_dir(dest_dir)
-        .args(&["xf", archive_path.to_str().unwrap()])
+        .args(["xf", archive_path.to_str().unwrap()])
         .output()?;
 
     if !output.status.success() {
-        return Err(std::io::Error::new(
-            std::io::ErrorKind::Other,
+        return Err(std::io::Error::other(
             format!(
                 "Failed to extract tar archive: {}",
                 String::from_utf8_lossy(&output.stderr)
@@ -56,6 +55,6 @@ pub fn copy_directory(src: &Path, dst: &Path) -> std::io::Result<()> {
 pub fn kill_gpg_agent(gpg_home: &Path) {
     let _ = Command::new("gpgconf")
         .env("GNUPGHOME", gpg_home.to_str().unwrap())
-        .args(&["--kill", "gpg-agent"])
+        .args(["--kill", "gpg-agent"])
         .output();
 }

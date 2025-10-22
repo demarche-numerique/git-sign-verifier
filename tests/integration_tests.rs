@@ -48,7 +48,7 @@ impl TestFixture {
         // Checkout the specified branch
         let output = Command::new("git")
             .current_dir(&repo_path)
-            .args(&["checkout", branch])
+            .args(["checkout", branch])
             .output()
             .expect("Failed to checkout branch");
 
@@ -223,7 +223,7 @@ mod tests {
 
         // Verify the tag signature is valid with git
         let output = std::process::Command::new("git")
-            .args(&["tag", "-v", "SIGN_VERIFIED"])
+            .args(["tag", "-v", "SIGN_VERIFIED"])
             .current_dir(&fixture.repo_path)
             .env("GNUPGHOME", &fixture.gpg_home)
             .output()

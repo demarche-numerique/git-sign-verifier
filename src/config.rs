@@ -34,10 +34,10 @@ fn resolve_gpgme_home_dir(
             local_config
                 .set_str("git-sign-verifier.gpgmehomedir", &dir)
                 .unwrap();
-            abs_path(&repo, &dir)
+            abs_path(repo, &dir)
         }
         None => match local_config.get_string("git-sign-verifier.gpgmehomedir") {
-            Ok(dir) => abs_path(&repo, &dir),
+            Ok(dir) => abs_path(repo, &dir),
             Err(_) => None, // default home will be used
         },
     }

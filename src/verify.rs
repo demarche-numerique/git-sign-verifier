@@ -49,10 +49,10 @@ pub fn verify_command(repo_path: &str) -> Result<bool, GitError> {
     // Import the authorized keys into the context
     let _imported = match gpgme::Data::from_bytes(&authorized_keys_content) {
         Ok(data) => gpg_ctx.import(data).map_err(|e| {
-            return GitError::from_str(&format!(
+            GitError::from_str(&format!(
                 "Failed to import authorized keys into GPG context: {}",
                 e
-            ));
+            ))
         }),
         Err(e) => {
             return Err(GitError::from_str(&format!(
@@ -152,7 +152,7 @@ fn verify_from_ref(
     for oid in commits {
         let commit_oid = oid.unwrap();
 
-        match verify_commit(&repo, gpg_ctx, commit_oid) {
+        match verify_commit(repo, gpg_ctx, commit_oid) {
             Ok(true) => continue,
             Ok(false) => return Ok(false),
             Err(_) => {

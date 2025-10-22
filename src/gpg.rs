@@ -10,10 +10,10 @@ pub fn create_gpg_context(config: &Config) -> gpgme::Context {
         }
     };
 
-    if let Some(home_dir) = config.gpgme_home_dir.as_ref() {
-        if let Err(e) = gpg_ctx.set_engine_home_dir(home_dir.as_str()) {
-            panic!("Error setting GPGME home directory: {}", e);
-        }
+    if let Some(home_dir) = config.gpgme_home_dir.as_ref()
+        && let Err(e) = gpg_ctx.set_engine_home_dir(home_dir.as_str())
+    {
+        panic!("Error setting GPGME home directory: {}", e);
     }
 
     gpg_ctx
